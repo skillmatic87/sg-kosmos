@@ -1,0 +1,51 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="KOSMOS" Manufacturer="KOSMOS" Language="1031"
+           Version="$(var.ProductVersion)" UpgradeCode="8E57517E-7E3D-45BF-AE2A-5EE4C2B4312B"
+           Scope="perUser" InstallerVersion="500" Compressed="yes" Codepage="1252">
+    <SummaryInformation Description="KOSMOS – Rezeptbuch und Produktionsplaner für SpaceGame" Codepage="1252" />
+    <MajorUpgrade MigrateFeatures="yes" Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="Eine neuere Version von KOSMOS ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="Rezeptbuch.ico" SourceFile="..\WinForms\Rezeptbuch.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Rezeptbuch.ico" />
+    <Property Id="INSTALLLEVEL" Value="1" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="KOSMOS">
+          <Component Id="Anwendung" Guid="25D53CA3-3C2C-43E3-8BD2-A8BC2F168531">
+            <File Id="RezeptbuchExe" Source="..\WinForms\bin\Release\net10.0-windows\win-x64\publish\KOSMOS.exe" />
+            <RegistryValue Root="HKCU" Key="Software\KOSMOS\Installer" Name="Programm" Type="integer" Value="1" KeyPath="yes" />
+            <RemoveFolder Id="EigenerOrdner" On="uninstall" />
+            <RemoveFolder Id="LeererProgrammordner" Directory="UserPrograms" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="Startmenue" Guid="ABE6DA69-6069-4754-B643-9CB860E71B47">
+        <Shortcut Id="Start" Name="KOSMOS" Target="[INSTALLFOLDER]KOSMOS.exe" WorkingDirectory="INSTALLFOLDER" Icon="Rezeptbuch.ico" />
+        <RegistryValue Root="HKCU" Key="Software\KOSMOS\Installer" Name="Start" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopLink" Guid="22B4E2FC-7C6A-4497-A462-0FFAC323EA71">
+        <Shortcut Id="Desktop" Name="KOSMOS" Target="[INSTALLFOLDER]KOSMOS.exe" WorkingDirectory="INSTALLFOLDER" Icon="Rezeptbuch.ico" />
+        <RegistryValue Root="HKCU" Key="Software\KOSMOS\Installer" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Rezeptbuch" Title="KOSMOS" Level="1" AllowAbsent="no" AllowAdvertise="no"
+             Description="Installiert das deutsche Rezeptbuch mit Produktionsplaner und Startmenüeintrag für dieses Benutzerkonto.">
+      <ComponentRef Id="Anwendung" />
+      <ComponentRef Id="Startmenue" />
+    </Feature>
+    <Feature Id="DesktopSymbol" Title="Desktop-Verknüpfung" Level="2" AllowAdvertise="no"
+             Description="Legt zusätzlich ein Symbol auf Ihrem Desktop an.">
+      <ComponentRef Id="DesktopLink" />
+    </Feature>
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="CustomizeDlg" Order="100" Condition="NOT Installed AND NOT PATCH" />
+      <Publish Dialog="CustomizeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="100" Condition="NOT Installed" />
+    </UI>
+  </Package>
+</Wix>

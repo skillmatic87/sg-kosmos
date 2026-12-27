@@ -1,0 +1,10 @@
+<Project Sdk="WixToolset.Sdk/7.0.1">
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.0.1</ProductVersion>
+    <OutputName>KOSMOS-$(ProductVersion)-x64</OutputName>
+    <DefineConstants>ProductVersion=$(ProductVersion)</DefineConstants>
+    <Cultures>de-DE</Cultures>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="WixToolset.UI.wixext" Version="7.0.1" /></ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>KOSMOS</AssemblyName>
+    <Title>KOSMOS</Title>
+    <Description>Koordiniertes Organisationssystem für Materialwirtschaft und operative Steuerung</Description>
+    <ApplicationIcon>Rezeptbuch.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>false</ApplicationVisualStyles>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <EmbeddedResource Include="Katalog.zip" LogicalName="Katalog.zip" />
+    <EmbeddedResource Include="Rezeptbuch.ico" LogicalName="Rezeptbuch.ico" />
+    <InternalsVisibleTo Include="Tests" />
+  </ItemGroup>
+</Project>
