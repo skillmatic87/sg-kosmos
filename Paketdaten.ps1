@@ -27,6 +27,8 @@ try{
     $reader=[IO.StreamReader]::new($zip.GetEntry('Rezepte.json').Open())
     try{$zahl=($reader.ReadToEnd() | ConvertFrom-Json).Count}finally{$reader.Dispose()}
 }finally{$zip.Dispose()}
+& "$PSScriptRoot/Webkatalog.ps1"
+& "$PSScriptRoot/Browserplaner.ps1"
 $katalog=[ordered]@{Version=$KatalogVersion;Minimum=$Minimum;Datei=(Get-PaketInfo $name);Anzahl=$zahl}
 [ordered]@{Schema=1;Programm=$programm;Katalog=$katalog} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$PSScriptRoot/docs/version.json" -Encoding utf8NoBOM
 Set-Content -LiteralPath "$release/SHA256.txt" -Value $liste -Encoding ascii

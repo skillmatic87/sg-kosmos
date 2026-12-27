@@ -34,12 +34,20 @@ Die Ausgabe in Release enthält MSI, portable ZIP, Rezeptarchiv und SHA256.txt. 
 
 Der erste Befehl überprüft Dateien, Links, Prüfsummen und den vollständigen Katalog lokal. Der portable Test startet die entpackte Anwendung zweimal in einem eigenen Profil. Der MSI-Test ist für ein Testkonto ohne Installation und ein unbenutztes Tests/bin/KOSMOS-Installer-1.1.0 vorgesehen. Er installiert tatsächlich die veröffentlichte KOSMOS-1.0.1-x64.msi aus Release, aktualisiert auf 1.1.0, verschiebt für den Reparaturtest die geprüfte Test-EXE in den Testordner und prüft die Deinstallation sowie die Standardinstallation. Die gespeicherten Einstellungen dürfen sich nicht ändern.
 
-Die Website läuft als statische GitHub-Pages-Seite aus main, Ordner /docs. Zur lokalen Prüfung mit Node.js und Chrome unter Windows kann CHROME auf einen anderen Browserpfad gesetzt werden.
+## Browserplaner
+
+GitHub Pages stellt den Planer aus main im Ordner /docs bereit. Webkatalog.ps1 übernimmt Rezeptdaten und Symbole aus dem geprüften WinForms/Katalog.zip. Browserplaner.ps1 bündelt alles in Release/KOSMOS-Planer.html zum direkten Öffnen ohne Internet. Paketdaten.ps1 ruft beide Skripte beim Paketbau auf.
+
+Die Berechnung in docs/plan.js folgt Core/Plan.cs. Nach Änderungen an Rechenregeln oder Rezepten mit Tests/Webplan.cjs gegen die gemeinsame Referenz prüfen. Tests/Web.cjs nutzt Chrome unter Windows. Über CHROME lässt sich der Browserpfad ändern.
 
 ```powershell
+.\Webkatalog.ps1
+.\Browserplaner.ps1
+node Tests/Webplan.cjs
 npm.cmd install --prefix .tools/webtest playwright-core --no-audit --no-fund --ignore-scripts
 $env:NODE_PATH="$PWD/.tools/webtest/node_modules"
 node Tests/Web.cjs
+node Tests/Web.cjs ([uri](Get-Item -LiteralPath 'Release/KOSMOS-Planer.html').FullName).AbsoluteUri
 ```
 
 ## Veröffentlichen

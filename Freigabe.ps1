@@ -52,7 +52,7 @@ try {
         $notes="Rezeptkatalog $k mit $($meta.Katalog.Anzahl) Varianten für KOSMOS ab Version $($meta.Katalog.Minimum). Die Anwendung lädt das Rezeptpaket bei gewähltem Online-Katalog selbst."
         if(!$daten){
             $notes=@"
-[Website](https://skillmatic87.github.io/sg-kosmos/) · [Anleitung](https://github.com/$repo/blob/$Tag/Anleitung.md) · [Versionsverlauf](https://skillmatic87.github.io/sg-kosmos/#versionen)
+[Produktionsplaner](https://skillmatic87.github.io/sg-kosmos/) · [Anleitung](https://github.com/$repo/blob/$Tag/Anleitung.md) · [Versionsverlauf](https://github.com/$repo/releases)
 
 **Windows x64** – Wähle eine Ausgabe. Beide enthalten die .NET-Laufzeit und funktionieren offline.
 

@@ -20,32 +20,83 @@ const server=http.createServer((req,res)=>{
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
     await page.goto(url);
-    await page.waitForSelector('small:has-text("MB")');
-    const data=JSON.parse(fs.readFileSync(path.join(root,'version.json')));
-    for(const attr of ['Msi','Portable'])assert.equal(await page.getAttribute('[data-file="'+attr+'"]','href'),data.Programm[attr].Url);
-    for(const [width,height,file] of [[1280,820,'Web'],[390,844,'Mobil'],[320,600],[768,800],[1024,700]]){
+    const get=s=>page.locator(s).first().textContent();
+    const click=s=>page.locator(s).first().click();
+    const choose=async q=>{
+      await click('#choose');
+      await page.fill('#query',q);
+      await page.press('#query','Enter');
+    };
+    await page.waitForSelector('#steps summary');
+    assert.equal(await get('#fees'),'39.764 Cr');
+    assert.equal(await get('#duration'),'15 Min.');
+    assert.equal(await get('#total'),'Offen');
+    assert.equal(await page.locator('#steps details').count(),5);
+    for(const [width,height,file] of [[1360,920,'Planer'],[390,844,'PlanerMobil'],[320,600],[768,800],[1024,700]]){
       await page.setViewportSize({width,height});
-      await page.evaluate(()=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(()=>res()))));
-      if(file)await page.screenshot({path:'Release/'+file+'.png',fullPage:true});
-      const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei '+width+' '+page.url());
+      const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei '+width);
       await fits();
-      for(const tab of ['vorschau','anleitung','versionen','hilfe','feedback','uebersicht']){
-        await page.click('nav a[href="#'+tab+'"]');
-        await page.waitForSelector('#'+tab+':visible');
-        await fits();
-        if(tab==='vorschau'){
-          await page.click('figure a');
-          await page.waitForSelector('dialog[open]');
-          await page.keyboard.press('Escape');
-        }
-      }
-      await page.click('#start');
-      await page.waitForSelector('#startmenu:visible');
+      if(file)await page.screenshot({path:'Release/'+file+'.png',fullPage:true});
+      await click('#routes');
+      await page.waitForSelector('#paths[open]');
+      await fits();
       await page.keyboard.press('Escape');
-      assert(await page.isHidden('#startmenu'));
-      if(width>715){await page.click('#size');await fits();await page.click('#size')}
+      await click('#choose');
+      assert(await page.locator('.hit').count()>100);
+      await page.fill('#query','ungültig99999');
+      assert.equal(await page.locator('.hit').count(),0);
+      await page.keyboard.press('Escape');
+      if(await page.isVisible('#picker')) await page.keyboard.press('Escape');
+      await fits();
       console.log(width+' px OK');
     }
+    await page.fill('#raw input[aria-label*="Schrottteil"]','3');
+    await page.fill('#raw input[aria-label*="Silikat"]','0');
+    assert.equal(await get('#total'),'40.064 Cr');
+    await click('#steps input');
+    assert.equal(await get('#progress'),'1 von 5 erledigt');
+    await page.reload();
+    assert.equal(await get('#progress'),'1 von 5 erledigt');
+    assert.equal(await get('#total'),'40.064 Cr');
+    await click('#expand');
+    assert.equal(await page.locator('details[open]').count(),5);
+    await click('#board');
+    assert.equal(await get('#fees'),'31.800 Cr');
+    assert.equal(await get('#duration'),'33 Min.');
+    assert.match(await get('#progress'),/^0 von/);
+    await click('#cen');
+    await click('#plus');
+    assert.equal(await page.inputValue('#qty'),'2');
+    await click('#minus');
+    assert.equal(await page.inputValue('#qty'),'1');
+    await page.fill('#qty','0');
+    assert(await page.isHidden('#result'));
+    await page.fill('#qty','1');
+    await click('#routes');
+    const sel=page.locator('#options select[aria-label="Weg für Aluminium"]');
+    await sel.selectOption({index:1});
+    await click('#paths .accent');
+    assert(await page.locator('#routes.changed').count());
+    await choose('Duesen');
+    assert.match(await get('#target'),/Düsen/);
+    await choose('Große Schrottteile');
+    assert.match(await get('#steps'),/Große Schrottteile/);
+    await choose('Leiterkabel');
+    await click('#routes');
+    await page.locator('#options select').first().selectOption('Vorlagen/221448.png');
+    await click('#paths .accent');
+    assert.match(await get('#steps'),/Leiterkabel aus Aluminium/);
+    await choose('Resistenzbeschichtung Antimaterie II');
+    await page.setViewportSize({width:320,height:680});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await click('#resetPlan');
+    await click('#confirm');
+    assert.equal(await get('#total'),'40.064 Cr');
+    await click('#free');
+    assert.equal(await get('#total'),'39.764 Cr');
+    await click('#copyPlan');
+    await page.waitForSelector('#toast:visible, #output[open]');
     assert.deepEqual(errors,[]);
+    console.log('Suche, Mengen, Wege, Kosten, Kopierfunktion, Häkchen und Speicherung OK.');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

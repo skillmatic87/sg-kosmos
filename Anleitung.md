@@ -10,7 +10,7 @@ KOSMOS aktualisiert die Versionen 1.0.0 und 1.0.1. Der Einstellungsordner behäl
 
 Entpacke **KOSMOS-1.1.0-Portable.zip** vollständig in einen beschreibbaren Ordner und öffne **KOSMOS.exe**. Die Datei **portable.flag** muss daneben bleiben. Der Ordner **Daten** enthält deine Einstellungen, Favoriten und heruntergeladenen Kataloge. Nimm ihn beim Umzug mit. Schließe für ein Update das Programm und entpacke die neue ZIP in denselben Ordner. Behalte dabei **Daten**.
 
-Beide Ausgaben sind für Windows x64, enthalten die .NET-Laufzeit und sind unsigniert. Du findest die Downloads und die SHA-256-Prüfsummen auf der [Projektseite](https://skillmatic87.github.io/sg-kosmos/).
+Beide Ausgaben sind für Windows x64, enthalten die .NET-Laufzeit und sind unsigniert. Du findest die Downloads und die SHA-256-Prüfsummen unter [GitHub Releases](https://github.com/skillmatic87/sg-kosmos/releases). Der [Produktionsplaner](https://skillmatic87.github.io/sg-kosmos/) funktioniert auch direkt im Browser.
 
 ## Rezepte finden
 

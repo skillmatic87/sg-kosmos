@@ -1,12 +1,14 @@
 # KOSMOS
 
-KOSMOS ist ein Offline-Rezeptbuch und Produktionsplaner für SpaceGame. Die Windows-App berechnet Rohstoffbedarf, Kosten und Fertigungszeiten und erstellt eine abhakbare Schrittfolge für die gesamte Produktionskette.
+[**Produktionsplaner öffnen**](https://skillmatic87.github.io/sg-kosmos/)
+
+Wähle ein Zielprodukt für SpaceGame und gib die Stückzahl an. KOSMOS berechnet Rohstoffe, Rezeptkosten, Dauer und Überschüsse. Unter **Wege anpassen** wählst du alternative Rezepte. Trage für selbst beschaffte Rohstoffe 0 Cr ein. Sobald alle Stückpreise bekannt sind, siehst du die Gesamtkosten.
+
+Du kannst Schritte aufklappen, abhaken und den vollständigen Plan kopieren. Der Planer läuft im Browser und speichert deine letzte Auswahl, Preise und Fortschritt lokal, wenn der Browser das erlaubt.
 
 **KOSMOS** steht für „Koordiniertes Organisationssystem für Materialwirtschaft und operative Steuerung“.
 
-[**Zur KOSMOS-Website**](https://skillmatic87.github.io/sg-kosmos/)
-
-## Schnellstart
+## Windows-App
 
 [**Windows-Installer herunterladen**](https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-x64.msi) · [Portable ZIP](https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-Portable.zip) · [Version 1.1.0 und Prüfsumme](https://github.com/skillmatic87/sg-kosmos/releases/tag/v1.1.0)
 

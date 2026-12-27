@@ -2,94 +2,82 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KOSMOS – Rezeptbuch und Produktionsplaner für SpaceGame</title>
-<meta name="description" content="Plane die Produktion in SpaceGame. KOSMOS berechnet Rohstoffe, Credits und Bauzeiten für Windows. Offline nutzbar als Installer und portable ZIP.">
-<link rel="icon" href="planet.svg" type="image/svg+xml">
-<link rel="stylesheet" href="desktop.css">
-<script src="himmel.js" defer></script><script src="desktop.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOSMOS · Produktionsplaner für SpaceGame</title>
+<meta name="theme-color" content="#10151b">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="planer.css">
+<script defer src="katalog.js"></script>
+<script defer src="plan.js"></script>
+<script defer src="planer.js"></script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
-<defs>
-<symbol id="disk" viewBox="0 0 32 32"><path fill="#121233" d="M2 2h25l4 4v25H2z"/><path fill="#3036a1" d="M3 3h23l3 4v22H3z"/><path fill="#575fe0" d="M3 3h2v26H3z"/><path fill="#ddd" d="M8 3h16v10H8z"/><path fill="#81818b" d="M8 3h2v9h14v1H8z"/><path fill="#131332" d="M18 4h4v7h-4zM6 16h21v14H6z"/><path fill="#fff" d="M7 17h19v12H7z"/><path stroke="#888" d="M9 22h15m-15 3h15"/><path fill="#eb4238" d="M7 17h19v3H7z"/></symbol>
-<symbol id="folder" viewBox="0 0 32 32"><path fill="#24172b" d="M1 6h12l3 3h14v18H1z"/><path fill="#faf2a7" d="M2 7h10l3 3h14v15H2z"/><path fill="#ab641b" d="M3 12h28l-3 15H1z"/><path fill="#ffda54" d="M4 13h26l-3 13H2z"/><path stroke="#fff9bf" stroke-width="2" d="M4 14h25"/><path fill="#fff" stroke="#151337" d="M17 7h6v19h-6z"/><path fill="#333" d="M17 8h3v2h-3zm3 2h3v2h-3zm-3 2h3v2h-3zm3 2h3v2h-3zm-3 2h3v2h-3zm0 3h6v5h-6z"/></symbol>
-<symbol id="pc" viewBox="0 0 32 32"><path stroke="#151329" fill="#c0c0c0" d="M4 2h24v20h-8v2h10v6H2v-6h10v-2H4z"/><path fill="#fff" d="M5 3h22v1H6v17H5zM3 25h26v1H3z"/><path fill="#777" d="M26 4h1v17H6v-2h20zM12 22h8v2h-8z"/><path fill="#090820" d="M7 5h18v13H7zM18 27h8v1h-8z"/><path fill="#157e98" d="M8 6h16v11H8z"/><path fill="#74e8de" d="M9 7h11v1h-8v2H9z"/><path fill="#01e613" d="M5 27h2v2H5z"/></symbol>
-<symbol id="book" viewBox="0 0 32 32"><path fill="#10132c" d="M2 5l8-3h19v25l-8 3H2z"/><path fill="white" d="M4 6l7-3h16l-7 3z"/><path fill="#144998" d="M4 7h17v21H4z"/><path fill="#49a5e5" d="M4 7h3v21H4z"/><path fill="#070e60" d="M22 7l6-3v22l-6 2z"/><path fill="white" d="M10 10h8v2h-8zm0 4h6v2h-6z"/></symbol>
-<symbol id="mail" viewBox="0 0 32 32"><path stroke="#131630" fill="#fffae8" d="M1 6h30v21H1z"/><path stroke="#777" fill="#ffffab" d="M2 25l14-12 14 12z"/><path stroke="#16132b" fill="white" d="M2 7l14 12L30 7z"/><path fill="#ef6256" d="M23 8h5v4h-5z"/></symbol>
-<symbol id="term" viewBox="0 0 32 32"><path stroke="#101010" fill="#eee" d="M1 3h30v26H1z"/><path fill="#05056e" d="M2 4h28v5H2z"/><path fill="#000" d="M3 10h26v17H3z"/><path stroke="#fff" fill="none" stroke-width="2" d="M6 14l4 4-4 4m7 0h8M23 6h5"/></symbol>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M12 2 2.5 7v10l9.5 5 9.5-5V7L12 2zm0 20V12l9.5-5M12 12 2.5 7M7 5l9.5 5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12.5l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="checklist" viewBox="0 0 24 24"><path d="m2 6 2 2 4-4M2 14l2 2 4-4M11 6h10M11 14h10M11 20h10"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v8c0 2 3 3 6 3M2 10c0 2 3 3 6 3m8-7v2"/><circle cx="16" cy="16" r="6"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15V7M21 11h-5a3 3 0 0 0 0 6h5z"/></symbol>
+<symbol id="factory" viewBox="0 0 24 24"><path d="M3 21V4h4l1 9 6-4v4l7-4v12zM7 17h1m3 0h1m3 0h1"/></symbol>
+<symbol id="ship" viewBox="0 0 24 24"><path d="M12 2 2 21l10-5 10 5zM12 16V9"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 </defs></svg>
-<aside aria-label="Desktop-Verknüpfungen">
-<a href="#uebersicht"><img src="planet.svg" alt="">KOSMOS</a>
-<a href="#vorschau"><svg><use href="#pc"/></svg>Vorschau</a>
-<a href="#anleitung"><svg><use href="#book"/></svg>Anleitung</a>
-<a href="https://github.com/skillmatic87/sg-kosmos"><svg><use href="#term"/></svg>GitHub</a>
-</aside>
-<main id="fenster" class="raised">
-<header><img src="planet.svg" alt=""><h1>KOSMOS <span>– Rezeptbuch für SpaceGame</span></h1>
-<a class="raised control" href="#hilfe" aria-label="Hilfe">?</a>
-<button id="size" class="raised control" title="Fenster vergrößern" aria-label="Fenster vergrößern" aria-pressed="false"><i></i></button>
-</header>
-<nav aria-label="Hauptmenü">
-<a href="#uebersicht">Übersicht</a><a href="#vorschau">Vorschau</a><a href="#anleitung">Anleitung</a><a href="#versionen">Versionen</a><a href="#hilfe">Hilfe</a><a href="#feedback">Feedback</a>
-</nav>
-<section id="uebersicht">
-<div class="sunken space">
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="hero"><div class="word" aria-label="KOSMOS"><svg viewBox="0 0 240 33" role="img" aria-label="KOSMOS"><defs>
-<path id="o" fill-rule="evenodd" d="M5 0h24v3h4v4h2v19h-2v4h-4v3H5v-3H2v-4H0V7h2V3h3zM9 7v19h17V7z"/>
-<path id="s" d="M5 0h29v7H9v6h21v3h4v3h1v8h-2v3h-3v3H0v-7h26v-6H5v-2H2v-3H0V6h2V3h3z"/>
-</defs><g fill="currentColor">
-<path d="M0 0h9v13h6v-3h4V6h4V3h3V0h11v3h-3v4h-4v4h-4v4h-4v3h4v3h4v4h4v4h3v4H26v-3h-3v-3h-4v-4h-4v-3H9v13H0z"/>
-<use href="#o" x="41"/><use href="#s" x="80"/>
-<path d="M120 33V0h9v4h3v4h4v4h3v4h3v-4h3V8h4V4h3V0h9v33h-9V14h-3v4h-4v4h-3v4h-3v-4h-3v-4h-4v-4h-3v19z"/>
-<use href="#o" x="166"/><use href="#s" x="205"/></g></svg></div>
-<p>Rezeptbuch &amp; Produktionsplaner<br>für <strong>SpaceGame</strong></p>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 44 38" aria-hidden="true"><g transform="rotate(-29 22 19)"><circle cx="22" cy="19" r="13" fill="currentColor" stroke="none"/><ellipse cx="22" cy="19" rx="21" ry="5.6" stroke-width="2.1"/><path stroke="#10151b" stroke-width="2.6" d="M8 23Q22 28 36 23"/></g></svg>KOSMOS</div>
+<h1>Produktionsplaner</h1>
+<button id="resetPlan" class="plain" title="Plan zurücksetzen" aria-label="Plan zurücksetzen"><svg><use href="#reset"/></svg></button>
+<button id="copyPlan" class="accent"><svg><use href="#copy"/></svg>Plan kopieren</button>
+</div></header>
+<main class="wrap">
+<section class="config panel" aria-label="Plan einstellen">
+<div class="controls">
+<div class="choose"><span class="label">Zielprodukt</span><button id="choose" aria-label="Zielprodukt auswählen" aria-haspopup="dialog"><span id="target">Produkt wählen</span><svg><use href="#down"/></svg></button></div>
+<div><label class="label" for="qty">Stückzahl</label><div class="stepper"><button id="minus" aria-label="Stückzahl verringern">−</button><input id="qty" value="1" inputmode="numeric" autocomplete="off"><button id="plus" aria-label="Stückzahl erhöhen">+</button></div></div>
+<div><span class="label">Vorprodukte</span><div class="toggle" role="group" aria-label="Bevorzugter Herstellungsort">
+<button id="cen" aria-pressed="true"><svg><use href="#factory"/></svg>Raffinerie</button>
+<button id="board" aria-pressed="false"><svg><use href="#ship"/></svg>An Bord</button></div></div>
+<button id="routes" aria-haspopup="dialog"><svg><use href="#sliders"/></svg>Wege anpassen</button>
 </div>
+<div id="metrics" aria-live="polite">
+<div><svg><use href="#clock"/></svg><div>Dauer gesamt<strong id="duration"></strong></div></div>
+<div><svg><use href="#coins"/></svg><div>Rezeptkosten<strong id="fees"></strong></div></div>
+<div><svg><use href="#cart"/></svg><div>Einkauf<strong id="purchase"></strong></div></div>
+<div><svg><use href="#wallet"/></svg><div>Gesamtkosten<strong id="total"></strong></div></div>
 </div>
-<div class="columns">
-<div class="intro">
-<h2>Vom Rohstoff zum Modul</h2>
-<p>Wähle ein Rezept und gib die gewünschte Stückzahl ein. KOSMOS berechnet den Materialbedarf, die Kosten und die Bauzeit für jeden Schritt.</p>
-<ul><li>118 Rezeptvarianten mit Originalbildern</li><li>Herstellungswege und Nebenprodukte</li><li>Abhakbare Vorgangsliste für deine Produktion</li></ul>
-<a class="link" href="#vorschau">Programm ansehen →</a>
-</div>
-<fieldset id="downloads"><legend>Download für Windows x64</legend>
-<a class="raised download" data-file="Msi" href="https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-x64.msi"><svg><use href="#disk"/></svg><span><b>Installer herunterladen</b><small>MSI · Mit Startmenüeintrag</small></span></a>
-<a class="raised download" data-file="Portable" href="https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-Portable.zip"><svg><use href="#folder"/></svg><span><b>Portable Version</b><small>ZIP · Ohne Installation</small></span></a>
-<div class="fine"><a href="#hilfe">Hinweis zur Signatur</a><a id="sums" href="https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/SHA256.txt">SHA-256</a></div>
-</fieldset>
-</div>
+<p id="error" role="alert" hidden></p>
 </section>
-<section class="page" id="vorschau" hidden><h2>Ein Blick ins Programm</h2>
-<p>Klicke auf eine Ansicht, um sie zu vergrößern.</p>
-<div class="shots"><figure><a href="Rezeptbuch.png"><img src="Rezeptbuch.png" alt="Rezeptbuch mit der Frachtraumerweiterung II"></a><figcaption><b>Rezeptbuch</b><p>Suche nach Materialien und vergleiche verschiedene Produktionsorte.</p></figcaption></figure>
-<figure><a href="Produktionsplan.png"><img src="Produktionsplan.png" alt="Produktionsplan mit Kosten und Vorgangsliste"></a><figcaption><b>Produktionsplan</b><p>Sieh alle Rohstoffe auf einen Blick und hake die Schritte der Reihe nach ab.</p></figcaption></figure></div></section>
-<section class="page" id="anleitung" hidden><h2>Schnellstart</h2>
-<ol><li><b>Installieren oder entpacken.</b> Öffne die MSI oder entpacke die gesamte ZIP-Datei in einen beschreibbaren Ordner. Starte dort KOSMOS.exe.</li>
-<li><b>Rezept finden.</b> Drücke <kbd>Strg + F</kbd> und suche zum Beispiel nach „Fracht II“. Wähle das Zielprodukt und die Stückzahl.</li>
-<li><b>Produktion planen.</b> Öffne mit <kbd>Strg + P</kbd> die Vorgangsliste. Wähle die Raffinerie oder die Bordschmelze und passe einzelne Herstellungswege an.</li>
-<li><b>Kosten ermitteln.</b> Doppelklicke auf einen Rohstoff, um den Stückpreis einzutragen. Für selbst beschaffte Materialien gib 0 ein.</li>
-<li><b>Schritte abhaken.</b> Ein Doppelklick markiert einen Vorgang als erledigt. Mit „Plan kopieren“ übernimmst du alle Angaben in die Zwischenablage.</li></ol>
-<a class="link" href="https://github.com/skillmatic87/sg-kosmos/blob/main/Anleitung.md">Vollständige Anleitung auf GitHub →</a></section>
-<section class="page" id="versionen" hidden><h2>Versionsverlauf</h2>
-<h3>1.1.0 · Portable Ausgabe und Updates</h3><p>Neue ZIP-Version für unterwegs, automatische Update-Prüfung, unabhängig aktualisierbare Rezeptdatenbank und Feedback direkt aus der Anwendung.</p>
-<p><a href="#uebersicht">Aktuelle Version herunterladen</a> · <a href="https://github.com/skillmatic87/sg-kosmos/releases/tag/v1.1.0">Release auf GitHub</a></p>
-<h3>1.0.1 · KOSMOS</h3><p>Erste öffentliche Version mit 118 Rezeptvarianten, Favoriten, Produktionsplan und Windows-Installer.</p>
-<a href="https://github.com/skillmatic87/sg-kosmos/releases/tag/v1.0.1">Vorherige Version auf GitHub</a></section>
-<section class="page" id="hilfe" hidden><h2>Häufige Fragen</h2>
-<details open><summary>Warum zeigt Windows einen unbekannten Herausgeber?</summary><p>Die Downloads sind nicht digital signiert. Nutze das verlinkte GitHub-Release und vergleiche bei Bedarf den SHA-256-Wert deiner Datei mit der dort veröffentlichten Prüfsumme.</p></details>
-<details><summary>Brauche ich Internet oder ein Spielkonto?</summary><p>Das Rezeptbuch und der Planer funktionieren offline ohne Anmeldung. Die .NET-Laufzeit ist enthalten. Nur Updates und Weblinks benötigen Internet.</p></details>
-<details><summary>Wie funktionieren Updates?</summary><p>KOSMOS prüft beim Start höchstens einmal täglich auf neue Versionen. Das lässt sich unter „Extras“ abschalten. Rezeptdaten werden bei der Quelle „Online-Katalog“ automatisch geprüft und aktualisiert. Programmupdates startest du selbst. Eigene Rezeptordner bleiben erhalten.</p></details>
-<details><summary>Wie aktualisiere ich die portable Ausgabe?</summary><p>Schließe KOSMOS und entpacke die neue ZIP in denselben Ordner. Behalte den Unterordner „Daten“ mit deinen Favoriten und Einstellungen.</p></details>
-<details><summary>Was bedeutet KOSMOS?</summary><p>Koordiniertes Organisationssystem für Materialwirtschaft und operative Steuerung. KOSMOS ist ein inoffizielles Fanprojekt zu <a href="https://space-game.gg/">SpaceGame</a>.</p></details></section>
-<section class="page" id="feedback" hidden><h2>Feedback zu KOSMOS</h2><p>Du hast einen Fehler entdeckt, ein Rezept hat sich geändert oder dir fehlt eine Funktion? Öffne das passende Formular auf GitHub.</p>
-<p><a class="raised action" href="https://github.com/skillmatic87/sg-kosmos/issues/new?template=fehler.yml">Fehler melden</a> <a class="raised action" href="https://github.com/skillmatic87/sg-kosmos/issues/new?template=vorschlag.yml">Verbesserung vorschlagen</a></p>
-<p>GitHub benötigt ein Konto. Deine Beiträge sind öffentlich. Entferne persönliche Daten aus Screenshots, bevor du sie hochlädst.</p>
-<a href="https://github.com/skillmatic87/sg-kosmos/issues">Bisherige Meldungen ansehen →</a></section>
-<footer><span id="stand">KOSMOS 1.1.0</span><span id="daten">Katalog 1.0.0</span><span>Inoffizielles Fanprojekt für <a href="https://space-game.gg/">SpaceGame</a></span></footer>
+<noscript>Bitte aktiviere JavaScript, um den Produktionsplan zu berechnen.</noscript>
+<div id="result">
+<div class="materials">
+<section class="panel"><div class="heading"><svg><use href="#box"/></svg><h2>Rohstoffe</h2><button class="text" id="free">Alles selbst beschafft</button></div>
+<table><thead><tr><th>Material</th><th>Menge</th><th>Cr / Stück</th></tr></thead><tbody id="raw"></tbody></table>
+<p class="hint" id="priceHint"></p></section>
+<section class="panel" id="remaining"><div class="heading"><svg><use href="#layers"/></svg><h2>Überschüsse</h2></div><div id="rest"></div></section>
+</div>
+<section class="panel production"><div class="heading"><svg><use href="#checklist"/></svg><h2>Vorgangsliste</h2><span id="progress"></span></div>
+<progress id="done" value="0" max="1" aria-label="Erledigte Schritte"></progress>
+<div id="steps"></div>
+<div class="bottom"><button class="text" id="expand">Alle aufklappen</button><button class="text" id="clear">Häkchen löschen</button></div>
+</section>
+</div>
 </main>
-<dialog id="bild" class="raised"><header><b>Vorschau</b><button class="raised control" aria-label="Schließen">×</button></header><img alt=""></dialog>
-<div id="startmenu" class="raised" hidden><a href="#uebersicht">Downloads</a><a href="#anleitung">Anleitung</a><a href="#hilfe">Über KOSMOS</a><a href="#feedback">Feedback</a><a href="https://github.com/skillmatic87/sg-kosmos">GitHub-Projekt</a></div>
-<div id="taskbar"><button class="raised" id="start" aria-expanded="false" aria-controls="startmenu"><img src="planet.svg" alt="">Start</button><a class="sunken" href="#uebersicht"><img src="planet.svg" alt="">KOSMOS</a><a class="raised" href="#feedback"><svg><use href="#mail"/></svg>Feedback</a><time class="sunken"></time></div>
+<dialog id="picker" aria-labelledby="pickTitle">
+<div class="heading"><h2 id="pickTitle">Zielprodukt wählen</h2><button class="plain close" aria-label="Schließen">×</button></div>
+<div class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Produkt oder Rezept suchen …" aria-label="Produkt oder Rezept suchen" autocomplete="off"></div>
+<div id="hits"></div>
+</dialog>
+<dialog id="paths" aria-labelledby="pathTitle">
+<div class="heading"><h2 id="pathTitle">Herstellungswege</h2><button class="plain close" aria-label="Schließen">×</button></div>
+<div class="scroll"><div id="options"></div><p class="hint">Nebenprodukte werden automatisch angerechnet. Ein Wechsel des bevorzugten Orts setzt die Wege der Vorprodukte zurück.</p></div>
+<div class="bottom"><button id="auto" class="text">Standardwege</button><button class="accent close">Fertig</button></div>
+</dialog>
+<dialog id="output" aria-label="Plan als Text"><div class="heading"><h2>Plan zum Kopieren</h2><button class="plain close" aria-label="Schließen">×</button></div><textarea readonly aria-label="Plantext"></textarea></dialog>
+<dialog id="confirmReset" aria-label="Plan zurücksetzen"><div class="heading"><h2>Plan zurücksetzen?</h2></div><p class="hint">Produktauswahl, Stückzahl, Wege und Fortschritt werden zurückgesetzt. Gespeicherte Stückpreise bleiben erhalten.</p><div class="bottom"><button class="close">Abbrechen</button><button id="confirm" class="accent">Zurücksetzen</button></div></dialog>
+<div id="toast" role="status" hidden></div>
 </body></html>
