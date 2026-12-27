@@ -11,11 +11,11 @@ internal static class Program
             var settings=Einstellungen.Lesen();
             Bestand quelle;
             string hinweis="";
-            try { quelle=Bestand.Laden(settings.Ordner); }
-            catch(Exception) when(settings.Ordner!=null)
+            try { quelle=settings.Online ? new Aktualisierung(Einstellungen.Basis).Lokal() : Bestand.Laden(settings.Ordner); }
+            catch(Exception) when(settings.Online || settings.Ordner!=null)
             {
                 quelle=Bestand.Laden(null);
-                hinweis="Externer Katalog nicht lesbar. Mitgelieferter Bestand aktiv. F5 versucht es erneut.";
+                hinweis="Katalog nicht lesbar. Mitgelieferter Bestand aktiv. F5 versucht es erneut.";
             }
             Application.Run(new Rezeptfenster(quelle,settings,hinweis));
         }

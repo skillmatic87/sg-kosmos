@@ -5,7 +5,7 @@ namespace Rezeptbuch;
 internal record Ansicht(string Id="",string Ziel="",BigInteger Anzahl=default,string Suche="",
     string Kategorie=Format.Alle,string Ort=Format.Alle,bool Favoriten=false,int Seite=0);
 
-internal sealed class Rezeptfenster : Klassisch
+internal sealed partial class Rezeptfenster : Klassisch
 {
     internal Bestand Quelle;
     Katalog K=>Quelle.Daten;
@@ -47,7 +47,8 @@ internal sealed class Rezeptfenster : Klassisch
             menu.Items.Add(top);
         }
         Menue("&Datei",("Rezeptordner auswählen …",Keys.None,Ordner),
-            ("Mitgelieferten Katalog verwenden",Keys.None,()=>Neu(null)),("Aktualisieren",Keys.F5,()=>Neu(settings.Ordner)),
+            ("Online-Katalog verwenden",Keys.None,()=>{Neu(null,true);if(settings.Online)Pruefen(false,true);}),
+            ("Mitgelieferten Katalog verwenden",Keys.None,()=>Neu(null)),("Aktualisieren",Keys.F5,NeuLaden),
             ("Originalbild anzeigen",Keys.None,Bild),("Beenden",Keys.None,Close));
         Menue("&Ansicht",("Suche",Keys.Control|Keys.F,()=>{suche.Focus();suche.SelectAll();}),
             ("Alle anzeigen",Keys.None,Reset),("Zurück",Keys.Alt|Keys.Left,()=>Reise(false)),("Vor",Keys.Alt|Keys.Right,()=>Reise(true)));
@@ -56,8 +57,13 @@ internal sealed class Rezeptfenster : Klassisch
         Menue("&Extras",("Produktionsplan",Keys.Control|Keys.P,Produktionsplan),
             (Seiten[0],Keys.None,()=>tabs.SelectedIndex=0),(Seiten[1],Keys.None,()=>tabs.SelectedIndex=1),
             (Seiten[2],Keys.None,()=>tabs.SelectedIndex=2),(Seiten[3],Keys.None,()=>tabs.SelectedIndex=3));
-        Menue("&Hilfe",("Bedienung",Keys.F1,Hilfe),("Über KOSMOS",Keys.None,()=>
-            MessageBox.Show(this,$"KOSMOS   {typeof(Rezeptfenster).Assembly.GetName().Version!.ToString(3)}\nKoordiniertes Organisationssystem für Materialwirtschaft und operative Steuerung\n\nSpaceGame – Rezeptbuch und Produktionsplaner\n{K.Rezepte.Count} Varianten\n{Quelle.Pfad??"Mitgelieferter Katalog"}","Über KOSMOS")));
+        Menue("&Hilfe",("Bedienung",Keys.F1,Hilfe),("Nach Updates suchen",Keys.None,()=>Pruefen(false)),
+            ("Rezeptdatenbank aktualisieren",Keys.None,()=>Pruefen(false,true)),
+            ("Projektwebsite besuchen",Keys.None,()=>Link(Aktualisierung.Seite)),
+            ("Fehler melden …",Keys.None,()=>Feedback("fehler")),
+            ("Verbesserung vorschlagen …",Keys.None,()=>Feedback("vorschlag")),("Über KOSMOS",Keys.None,()=>
+            MessageBox.Show(this,$"KOSMOS   {Aktualisierung.App}  ·  {(Einstellungen.Portabel?"Portable":"Windows x64")}\nKoordiniertes Organisationssystem für Materialwirtschaft und operative Steuerung\n\nSpaceGame – Rezeptbuch und Produktionsplaner\n{K.Rezepte.Count} Varianten\n{Quelle.Anzeige}\n{updateInfo.Text}","Über KOSMOS")));
+        UpdateMenue((ToolStripMenuItem)menu.Items[3]);
         MainMenuStrip=menu;
         var main=Spalte(26,38,-1,28);
         Controls.Add(main);
@@ -68,7 +74,8 @@ internal sealed class Rezeptfenster : Klassisch
         plan=Knopf("Produktionsplan",Produktionsplan);
         plan.Font=Fett;
         plan.ForeColor=Blau;
-        var bar=Leiste(back,next,Knopf("Aktualisieren",()=>Neu(settings.Ordner)),Knopf("Alle anzeigen",Reset),fav,plan);
+        var bar=Leiste(back,next,Knopf("Aktualisieren",NeuLaden),Knopf("Alle anzeigen",Reset),fav,plan,
+            Knopf("Feedback",()=>Link(Aktualisierung.Repo+"/issues/new/choose")));
         bar.BorderStyle=BorderStyle.Fixed3D;
         main.Controls.Add(bar);
         main.Controls.Add(split);
@@ -121,8 +128,8 @@ internal sealed class Rezeptfenster : Klassisch
         original=Knopf("Originalbild anzeigen",Bild);
         var actions=Zeile(-1,182);
         actions.Controls.Add(Leiste(aktion));actions.Controls.Add(Leiste(original));right.Controls.Add(actions);
-        var footer=Zeile(-1,106,180);
-        foreach(var l in new[]{status,treffer,gesamt}) {l.BorderStyle=BorderStyle.Fixed3D;footer.Controls.Add(l);}
+        var footer=Zeile(-1,106,168,260);
+        foreach(var l in new[]{status,treffer,gesamt,updateInfo}) {l.BorderStyle=BorderStyle.Fixed3D;footer.Controls.Add(l);}
         main.Controls.Add(footer);
         suche.TextChanged+=(_,_)=>Filtern();
         suche.KeyDown+=(_,e)=>{
@@ -157,6 +164,8 @@ internal sealed class Rezeptfenster : Klassisch
         if(meldung!="")status.Text=meldung;
         Shown+=(_,_)=>{suche.Focus();if(liste.CurrentRow!=null)liste.FirstDisplayedScrollingRowIndex=liste.CurrentRow.Index;};
         FormClosed+=(_,_)=>bild.Image?.Dispose();
+        FormClosed+=(_,_)=>ende.Cancel();
+        Shown+=(_,_)=>{ if(settings.Automatisch && Faellig(settings.LetztePruefung,DateTimeOffset.UtcNow))Pruefen(true); };
     }
 
     void FilterOptionen()
@@ -193,7 +202,7 @@ internal sealed class Rezeptfenster : Klassisch
         liste.ResumeLayout();
         treffer.Text=$"{result.Count} Treffer";
         status.Text=result.Count==0?"Keine Treffer. Suche oder Filter ändern.":index<0?"Rezept auswählen.":
-            Quelle.Pfad??"Mitgelieferter Rezeptkatalog";
+            Quelle.Anzeige;
     }
 
     void Waehle(Rezept r)=>Gehe(Sicht with{Id=r.Id,Ziel=Katalog.Ziel(r,Sicht.Suche),Anzahl=1,Seite=0});
@@ -360,10 +369,13 @@ internal sealed class Rezeptfenster : Klassisch
             SelectedPath=settings.Ordner??"",ShowNewFolderButton=false};
         if(dialog.ShowDialog(this)==DialogResult.OK)Neu(dialog.SelectedPath);
     }
-    internal void Neu(string? pfad)
+    void NeuLaden()=>Neu(settings.Ordner,settings.Online);
+
+    internal void Neu(string? pfad,bool online=false)
     {
-        try{Quelle=Bestand.Laden(pfad);}
+        try{Quelle=online ? updates.Lokal() : Bestand.Laden(pfad);}
         catch(Exception ex){MessageBox.Show(this,"Der bisherige Katalog bleibt geöffnet.\n"+ex.Message,"Fehler beim Einlesen");return;}
+        settings.NurMitgeliefert=pfad==null && !online;
         settings.Ordner=pfad;settings.Speichern();FilterOptionen();Zeige(Sicht);
     }
     void Hilfe()=>MessageBox.Show(this,"Strg+F sucht nach Rezepten, Produkten und Zutaten. Enter öffnet den ersten Treffer.\n\n"+

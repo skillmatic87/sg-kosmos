@@ -1,0 +1,29 @@
+name: Fehler oder falsches Rezept
+description: Melde ein Problem mit KOSMOS oder eine Abweichung im Spiel.
+title: "[Fehler] "
+body:
+  - type: markdown
+    attributes:
+      value: Die Meldung ist öffentlich. Entferne persönliche Daten aus Text und Bildern.
+  - type: input
+    id: version
+    attributes:
+      label: KOSMOS-Version und Ausgabe
+      placeholder: 1.1.0, Windows 11, portable ZIP
+  - type: input
+    id: rezept
+    attributes:
+      label: Rezept, Herstellungsweg und Katalogversion
+      placeholder: Frachtraumerweiterung II, Raffinerie, Katalog 1.0.0
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was ist passiert und was hast du erwartet?
+      description: Bei Rezeptfehlern hilft ein vollständiges Bild aus dem Spiel.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt sich das Problem wiederholen?
+      description: Nenne bei einem Produktionsplan auch Zielmenge und ausgewählte Herstellungswege.

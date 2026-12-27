@@ -1,0 +1,20 @@
+name: Verbesserung vorschlagen
+description: Teile deine Idee für Rezeptbuch oder Produktionsplaner.
+title: "[Idee] "
+body:
+  - type: markdown
+    attributes:
+      value: Die Meldung ist öffentlich. Entferne persönliche Daten aus Text und Bildern.
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Was möchtest du mit KOSMOS machen?
+      description: Beschreibe die aktuelle Situation anhand eines Beispiels.
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: Wie stellst du dir die Verbesserung vor?
+    validations:
+      required: true

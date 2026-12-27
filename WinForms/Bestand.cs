@@ -20,9 +20,12 @@ internal sealed class Bestand
         });
     });
 
-    Bestand(string? ordner, byte[]? json)
+    public Version Version {get;}
+    public string Anzeige => Pfad ?? (Version>Aktualisierung.Basis ? $"Online-Katalog {Version}" : $"Mitgelieferter Katalog {Version}");
+    internal Bestand(string? ordner, byte[]? json, Dictionary<string,byte[]>? paket=null, Version? version=null)
     {
-        intern=archiv.Value;
+        Version=version??Aktualisierung.Basis;
+        intern=paket??archiv.Value;
         Pfad=ordner;
         var index=Datei("Suchbilder/index.json") ?? intern["Suchbilder/index.json"];
         Daten=new Katalog(json ?? intern["Rezepte.json"],index);
@@ -71,15 +74,38 @@ internal sealed class Bestand
 
 internal sealed class Einstellungen
 {
+    public bool NurMitgeliefert {get;set;}
+    public bool Automatisch {get;set;}=true;
+    public DateTimeOffset? LetztePruefung {get;set;}
+    public bool Online => Ordner==null && !NurMitgeliefert;
+    public static bool Portabel => File.Exists(Path.Combine(AppContext.BaseDirectory,"portable.flag"));
+    public static bool Schreibschutz {get;private set;}
     public string? Ordner {get;set;}
     public HashSet<string> Favoriten {get;set;}=[];
     public int Breite {get;set;}
     public int Hoehe {get;set;}
     public int Spalte {get;set;}
-    public static string Basis => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SpaceGame-Rezeptbuch");
+    internal static string Profil(string app,string lokal,bool portabel) => portabel ?
+        Path.Combine(app,"Daten") : Path.Combine(lokal,"SpaceGame-Rezeptbuch");
+    public static string Basis => Profil(AppContext.BaseDirectory,
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Portabel);
     static string Datei => Path.Combine(Basis,"Einstellungen.json");
     public static Einstellungen Lesen()
     {
+        if(Portabel)
+        {
+            try
+            {
+                Directory.CreateDirectory(Basis);
+                using var probe=new FileStream(Path.Combine(Basis,Guid.NewGuid()+".tmp"),FileMode.CreateNew,
+                    FileAccess.Write,FileShare.None,1,FileOptions.DeleteOnClose);
+            }
+            catch(Exception e) when(e is IOException or UnauthorizedAccessException)
+            {
+                Schreibschutz=true;
+                MessageBox.Show("Der portable Datenordner ist schreibgeschützt. Änderungen gelten nur bis zum Schließen. Bitte die ZIP in einen beschreibbaren Ordner entpacken.","KOSMOS");
+            }
+        }
         if(File.Exists(Datei))
         {
             try
@@ -90,6 +116,7 @@ internal sealed class Einstellungen
             catch(Exception ex) when(ex is IOException or JsonException or UnauthorizedAccessException) {}
             MessageBox.Show("Einstellungen konnten nicht gelesen werden. Die Standardwerte werden verwendet.");
         }
+        if(Portabel) return new();
         string quelle=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"ChatGPT","Space-game");
         var settings=new Einstellungen {Ordner=File.Exists(Path.Combine(quelle,"Rezepte.json"))?quelle:null};
         var fav=Path.Combine(quelle,"Favoriten.json");
@@ -103,6 +130,7 @@ internal sealed class Einstellungen
     }
     public void Speichern()
     {
+        if(Schreibschutz)return;
         try
         {
             Directory.CreateDirectory(Basis);

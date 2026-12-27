@@ -4,13 +4,15 @@ KOSMOS ist ein Offline-Rezeptbuch und Produktionsplaner für SpaceGame. Die Wind
 
 **KOSMOS** steht für „Koordiniertes Organisationssystem für Materialwirtschaft und operative Steuerung“.
 
+[**Zur KOSMOS-Website**](https://skillmatic87.github.io/sg-kosmos/)
+
 ## Schnellstart
 
-[**Windows-Installer herunterladen**](https://github.com/skillmatic87/sg-kosmos/releases/download/v1.0.1/KOSMOS-1.0.1-x64.msi) · [Version 1.0.1 und Prüfsumme](https://github.com/skillmatic87/sg-kosmos/releases/tag/v1.0.1)
+[**Windows-Installer herunterladen**](https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-x64.msi) · [Portable ZIP](https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-Portable.zip) · [Version 1.1.0 und Prüfsumme](https://github.com/skillmatic87/sg-kosmos/releases/tag/v1.1.0)
 
 Installiere die MSI für dein Windows-Benutzerkonto (x64). Öffne KOSMOS über das Startmenü, suche mit **Strg+F** ein Rezept und rufe mit **Strg+P** den Produktionsplan auf.
 
-Der Installer enthält die .NET-Laufzeit und 118 Rezeptvarianten. Der separate Python-Sammler kann weitere Rezepte bereitstellen.
+Alternativ entpackst du die ZIP vollständig und startest KOSMOS.exe. Beide Ausgaben sind unsigniert und enthalten die .NET-Laufzeit und 118 Rezeptvarianten. Die tägliche Updateprüfung lässt sich unter **Extras** deaktivieren. Neue Online-Rezepte werden unabhängig vom Programm aktualisiert. Der separate Python-Sammler kann weitere Rezepte bereitstellen.
 
 [Bedienungsanleitung](Anleitung.md) · [C# und Windows Forms – Entwicklung und Tests](Entwicklung.md)
 

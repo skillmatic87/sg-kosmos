@@ -12,6 +12,19 @@ internal static class Program
     [STAThread]
     static void Main(string[] args)
     {
+        if(args.Contains("--paket") || args.Contains("--online"))
+        {
+            var m=Aktualisierung.Parse(File.ReadAllBytes("docs/version.json"));
+            if(args.Contains("--online"))
+            {
+                var server=new Aktualisierung(Path.GetTempPath()).Stand(default).GetAwaiter().GetResult();
+                Check(server==m,"Öffentliches Manifest stimmt nicht mit dem Release überein");
+            }
+            var pfad=Path.Combine("Release",Path.GetFileName(m.Katalog.Datei.Url));
+            var daten=Aktualisierung.PruefeArchiv(pfad,m.Katalog);
+            Console.WriteLine($"KOSMOS {m.Programm.Version}, Katalog {daten.Version}, {daten.Daten.Rezepte.Count} Varianten geprüft.");
+            return;
+        }
         var source=Bestand.Laden(null);
         var c=source.Daten;
         Check(c.Rezepte.Count>=118 && c.Rezepte.Values.All(r=>source.Bild(r.Id)!=null),"Katalogbilder");
@@ -60,6 +73,7 @@ internal static class Program
         try { new Plan(c,loop,ziel,1,false,new(){[ziel]=loop.Id}); throw new Exception("Kreis fehlt"); }
         catch(InvalidDataException) {}
         c.Quellen[ziel].Remove(loop);
+        UpdateTests.Start().GetAwaiter().GetResult();
         if(args.Contains("--fenster")) Fenstertests.Start();
     }
 }

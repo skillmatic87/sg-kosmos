@@ -34,11 +34,11 @@ internal static class Fenstertests
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
         Directory.CreateDirectory("Release");
         var source=Bestand.Laden(null);
-        var ext=Bestand.Laden(Path.GetFullPath(".."));
-        Check(ext.Daten.Rezepte.Count>=118,"Externer Katalog");
-        using var main=new Rezeptfenster(source,new Einstellungen());
+        if(File.Exists("../Rezepte.json"))
+            Check(Bestand.Laden(Path.GetFullPath("..")).Daten.Rezepte.Count>=118,"Externer Katalog");
+        using var main=new Rezeptfenster(source,new Einstellungen{Automatisch=false});
         main.Show();
-        Check(main.Text=="KOSMOS – Rezeptbuch","Programmname");
+        Check(main.Text.StartsWith("KOSMOS – Rezeptbuch  "+Aktualisierung.App),"Programmname");
         Bild(main,"Rezeptbuch");
         main.suche.Text="Fracht II";
         Check(main.liste.Rows.Count>0,"Live-Suche");
@@ -79,7 +79,7 @@ internal static class Fenstertests
         Bild(main,"Klein");
         foreach(var scale in new[]{1.25f,1.5f})
         {
-            using var fenster=new Rezeptfenster(source,new Einstellungen());
+            using var fenster=new Rezeptfenster(source,new Einstellungen{Automatisch=false});
             fenster.Show();
             fenster.Scale(new SizeF(scale,scale));
             fenster.Location=Point.Empty;

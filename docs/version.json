@@ -1,0 +1,26 @@
+{
+  "Schema": 1,
+  "Programm": {
+    "Version": "1.1.0",
+    "Msi": {
+      "Url": "https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-x64.msi",
+      "Bytes": 69472256,
+      "Sha256": "5D27976ED64E2C63C1D5D2BC5B3F9E4F9C93E731C988AC26ABA78311FB480571"
+    },
+    "Portable": {
+      "Url": "https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-1.1.0-Portable.zip",
+      "Bytes": 78662744,
+      "Sha256": "5FA2A9BD447189823DFDD28773DD16826E74D45EDECAC41FA144DBC20D56EAA7"
+    }
+  },
+  "Katalog": {
+    "Version": "1.0.0",
+    "Minimum": "1.1.0",
+    "Datei": {
+      "Url": "https://github.com/skillmatic87/sg-kosmos/releases/download/v1.1.0/KOSMOS-Rezepte-1.0.0.zip",
+      "Bytes": 33312345,
+      "Sha256": "F78E4382132C27235D8CFE7953E2001F2F779B3FA155D5209B08743638D0E3FD"
+    },
+    "Anzahl": 118
+  }
+}

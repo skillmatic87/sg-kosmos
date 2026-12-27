@@ -10,7 +10,7 @@ dotnet build KOSMOS.sln -m:1
 dotnet Tests/bin/Debug/net10.0-windows/win-x64/Tests.dll
 ```
 
-Die mitgelieferten Referenzdaten in Tests/Vergleich.json gelten für die geprüften 118 Varianten. Tests/referenz.py erzeugt sie aus der ursprünglichen Python-Anwendung im übergeordneten Ordner. Nur diese Neuerzeugung benötigt Python. Mit dem zusätzlichen Argument --fenster werden die Windows-Forms-Tests samt Vorschaubildern ausgeführt. Sie benötigen ein interaktives Windows und den Sammlerexport im übergeordneten Ordner. Sie verändern keine Rezepte.
+Die mitgelieferten Referenzdaten in Tests/Vergleich.json gelten für die geprüften 118 Varianten. Tests/referenz.py erzeugt sie aus der ursprünglichen Python-Anwendung im übergeordneten Ordner. Nur diese Neuerzeugung benötigt Python. Mit dem zusätzlichen Argument --fenster werden die Windows-Forms-Tests samt Vorschaubildern ausgeführt. Sie benötigen ein interaktives Windows und prüfen bei vorhandenem Sammlerexport auch diesen. Sie verändern keine Rezepte.
 
 Core enthält den parserbasierten Katalog und die Berechnung mit BigInteger. WinForms lädt den mitgelieferten Bestand aus der eingebetteten Ressource Katalog.zip und bevorzugt einen ausgewählten externen Export. Die relativen Bildpfade sind stabile Schlüssel für Favoriten und die Routenwahl. Nach Änderungen des Ausgangskatalogs erzeugt .\Katalog.ps1 den eingebetteten Stand aus den geprüften Katalogeinträgen und aktualisiert das Programmsymbol. Nur der Sammler schreibt den externen Export.
 
@@ -19,9 +19,51 @@ Core enthält den parserbasierten Katalog und die Berechnung mit BigInteger. Win
 Erstellen.ps1 erstellt die eigenständige EXE und baut das separate WiX-Projekt. Dafür ist keine Visual-Studio-Erweiterung erforderlich. Beim erstmaligen Paketabruf ist Internetzugriff nötig. Vor dem Build die [WiX-Bedingungen](https://docs.firegiant.com/wix/osmf/) prüfen und nur bei Zustimmung den Schalter verwenden.
 
 ```powershell
-.\Erstellen.ps1 -WiXLizenzAkzeptiert -Version 1.0.1
+.\Erstellen.ps1 -WiXLizenzAkzeptiert -Version 1.1.0 -KatalogVersion 1.0.0
 ```
 
-Das Skript schreibt die MSI in Release. Für Updates Versionsnummer erhöhen und den UpgradeCode sowie die Feature-IDs beibehalten. Die Schnittstelle zum Sammler bleibt unverändert. Bei einem neuen .NET-Sicherheitsupdate das SDK erneuern und ein neues Paket mit aktueller Laufzeit ausliefern.
+Die Ausgabe in Release enthält MSI, portable ZIP, Rezeptarchiv und SHA256.txt. Paketdaten.ps1 erstellt dazu docs/version.json. Bei Programmupdates die Versionsnummer in Directory.Build.props, Erstellen.ps1, Installer/Installer.wixproj und der Dokumentation erhöhen. UpgradeCode und Feature-IDs beibehalten. Aktualisierung.Basis benennt die Version des eingebetteten Katalogs. Zum Aktualisieren der mitgelieferten Laufzeit mit einem aktuellen .NET-SDK neu bauen.
 
-Tests/Installation.ps1 ist für ein Testkonto ohne bestehende Installation und ohne gespeicherte Einstellungen vorgesehen. Es installiert und entfernt die eigenen Testpakete tatsächlich, verschiebt bei der Reparaturprüfung die verifizierte Test-EXE in den Testordner und belässt die angelegten Benutzereinstellungen. Vorher das veröffentlichte Vorgängerpaket SpaceGame-Rezeptbuch-1.0.0-x64.msi in Release ablegen. Dann Version 1.0.1 bauen und das Testskript ausführen. Für einen erneuten Test einen frischen Testordner und ein frisches Benutzerprofil verwenden.
+## Freigabe prüfen
+
+```powershell
+.\Freigabe.ps1 -Tag v1.1.0
+.\Tests\Portable.ps1
+.\Tests\Installation.ps1
+```
+
+Der erste Befehl überprüft Dateien, Links, Prüfsummen und den vollständigen Katalog lokal. Der portable Test startet die entpackte Anwendung zweimal in einem eigenen Profil. Der MSI-Test ist für ein Testkonto ohne Installation und ein unbenutztes Tests/bin/KOSMOS-Installer-1.1.0 vorgesehen. Er installiert tatsächlich die veröffentlichte KOSMOS-1.0.1-x64.msi aus Release, aktualisiert auf 1.1.0, verschiebt für den Reparaturtest die geprüfte Test-EXE in den Testordner und prüft die Deinstallation sowie die Standardinstallation. Die gespeicherten Einstellungen dürfen sich nicht ändern.
+
+Die Website läuft als statische GitHub-Pages-Seite aus main, Ordner /docs. Zur lokalen Prüfung mit Node.js und Chrome unter Windows kann CHROME auf einen anderen Browserpfad gesetzt werden.
+
+```powershell
+npm.cmd install --prefix .tools/webtest playwright-core --no-audit --no-fund --ignore-scripts
+$env:NODE_PATH="$PWD/.tools/webtest/node_modules"
+node Tests/Web.cjs
+```
+
+## Veröffentlichen
+
+Versionen, Links, Änderungsverlauf und Screenshots in docs vor dem Commit prüfen. Nach erfolgreicher Prüfung den Stand auf main pushen. Die Freigabe verwendet die für github.com eingerichtete Git-Anmeldung des Projektinhabers. Sie akzeptiert nur den mit main übereinstimmenden sauberen Arbeitsstand, prüft die hochgeladenen Dateien im Entwurf und veröffentlicht erst danach. Vorhandene öffentliche Releases bleiben unverändert.
+
+```powershell
+.\Freigabe.ps1 -Tag v1.1.0 -Freigeben
+dotnet Tests/bin/Release/net10.0-windows/win-x64/Tests.dll --online
+node Tests/Web.cjs https://skillmatic87.github.io/sg-kosmos/
+```
+
+Die Online-Prüfung benötigt das abgeschlossene Pages-Deployment. Die Prüfsummen stammen aus demselben GitHub-Projekt wie die Dateien. Sie helfen, beschädigte Downloads zu erkennen. Die Pakete besitzen keine Herausgebersignatur.
+
+## Eigenständige Rezeptupdates
+
+Nach fachlicher Prüfung der Änderungen am Sammlerexport mit Katalog.ps1 das Archiv erneuern. Die nächste Katalogversion muss höher sein. Bei geänderten Berechnungen auch die Referenzfälle prüfen. Die letzte Programmversion und deren Downloads bleiben im Manifest erhalten. Für einen reinen Katalog-Release werden nur die Rezept-ZIP und SHA256.txt bereitgestellt.
+
+```powershell
+.\Katalog.ps1
+.\Paketdaten.ps1 -KatalogVersion 1.0.1 -Minimum 1.1.0
+.\Freigabe.ps1 -Tag katalog-1.0.1
+# Nach den Tests und dem Push auf main
+.\Freigabe.ps1 -Tag katalog-1.0.1 -Freigeben
+```
+
+Für eine Korrektur immer eine höhere Version veröffentlichen. Bei Bedarf den letzten intakten Bestand unter neuer Versionsnummer paketieren. Nutzer können unter Datei jederzeit den mitgelieferten Katalog wählen. Der externe Sammlerordner bleibt unangetastet.

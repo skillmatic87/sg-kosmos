@@ -2,9 +2,15 @@
 
 ## Installation
 
-Öffne **KOSMOS-1.0.1-x64.msi** per Doppelklick. Wähle im Installationsassistenten bei Bedarf zusätzlich die **Desktop-Verknüpfung** aus. Unter **Start → KOSMOS** findest du die Anwendung. Sie hat ein eigenes Symbol und funktioniert offline. Die Datei ist nicht digital signiert.
+Öffne **KOSMOS-1.1.0-x64.msi** per Doppelklick. Wähle im Installationsassistenten bei Bedarf zusätzlich die **Desktop-Verknüpfung** aus. Unter **Start → KOSMOS** findest du die Anwendung. Sie hat ein eigenes Symbol und funktioniert offline. Die Datei ist nicht digital signiert.
 
-KOSMOS aktualisiert das bisherige SpaceGame Rezeptbuch 1.0.0. Der Einstellungsordner behält seinen bisherigen Namen, damit deine Favoriten erhalten bleiben. Der Installer richtet das Programm unter deinem Windows-Konto ein. Für einen anderen Nutzer muss die MSI in dessen Konto ausgeführt werden. Über **Einstellungen → Apps → Installierte Apps** kannst du das Programm wieder entfernen. Der Installationsassistent bietet bei erneutem Aufruf auch die Reparatur an. Vor einem Update das Programm schließen und die neuere MSI starten.
+KOSMOS aktualisiert die Versionen 1.0.0 und 1.0.1. Der Einstellungsordner behält seinen bisherigen Namen, damit deine Favoriten erhalten bleiben. Der Installer richtet das Programm unter deinem Windows-Konto ein. Für einen anderen Nutzer muss die MSI in dessen Konto ausgeführt werden. Über **Einstellungen → Apps → Installierte Apps** kannst du das Programm wieder entfernen. Der Installationsassistent bietet bei erneutem Aufruf auch die Reparatur an. Vor einem Update das Programm schließen und die neuere MSI starten.
+
+## Portable Ausgabe
+
+Entpacke **KOSMOS-1.1.0-Portable.zip** vollständig in einen beschreibbaren Ordner und öffne **KOSMOS.exe**. Die Datei **portable.flag** muss daneben bleiben. Der Ordner **Daten** enthält deine Einstellungen, Favoriten und heruntergeladenen Kataloge. Nimm ihn beim Umzug mit. Schließe für ein Update das Programm und entpacke die neue ZIP in denselben Ordner. Behalte dabei **Daten**.
+
+Beide Ausgaben sind für Windows x64, enthalten die .NET-Laufzeit und sind unsigniert. Du findest die Downloads und die SHA-256-Prüfsummen auf der [Projektseite](https://skillmatic87.github.io/sg-kosmos/).
 
 ## Rezepte finden
 
@@ -27,8 +33,16 @@ Preise und Häkchen gelten für das jeweilige Planfenster. Eine Neuberechnung du
 
 ## Rezeptordner und Updates
 
-Beim ersten Start wird unter Dokumente im Ordner **ChatGPT → Space-game** nach dem Sammlerexport gesucht. Der Python-Sammler bleibt eigenständig. Nach dem Prüfen und Exportieren neuer Rezepte genügt **F5**. Unter **Datei → Rezeptordner auswählen** kannst du einen anderen Ordner mit Rezepte.json, Suchbildern und den zugehörigen Screenshots einstellen.
+KOSMOS enthält 118 Rezeptvarianten und funktioniert offline. Unter **Datei** wählst du die Quelle.
 
-**Datei → Mitgelieferten Katalog verwenden** schaltet auf die eingebauten 118 Varianten zurück. Kann ein externer Ordner beim Start nicht geladen werden, greift das Programm auf den mitgelieferten Stand zurück. Bei einem Fehler während der Aktualisierung bleibt der geöffnete Katalog erhalten.
+- **Online-Katalog verwenden** lädt zuerst den lokalen Stand und sucht nach Aktualisierungen. KOSMOS prüft Größe, SHA-256, Struktur, Rezepte und Bilder eines neuen Katalogs vor der Übernahme. Bei Problemen bleibt der letzte lesbare Stand oder der mitgelieferte Katalog nutzbar.
+- **Mitgelieferten Katalog verwenden** setzt die Anzeige auf die eingebauten Rezepte zurück.
+- **Rezeptordner auswählen** öffnet einen eigenen Export mit Rezepte.json, Suchbildern und den zugehörigen Screenshots. Nach Änderungen aktualisiert **F5** die Ansicht. Der Python-Sammler bleibt eigenständig. Die installierte Ausgabe erkennt seinen Export unter Dokumente im Ordner **ChatGPT → Space-game** beim ersten Start. KOSMOS überschreibt diesen Ordner nicht.
 
-Favoriten, Fenstergröße und Ordnerauswahl findest du in **%LOCALAPPDATA%\SpaceGame-Rezeptbuch\Einstellungen.json**. Diese Datei und die Daten des Sammlers bleiben beim Deinstallieren erhalten.
+Beim Start prüft KOSMOS höchstens einmal in 24 Stunden über GitHub Pages die Versionsdaten. Schalte dies bei Bedarf unter **Extras → Automatisch nach Updates suchen** ab. Bei gewähltem Online-Katalog werden passende neue Rezeptpakete automatisch von GitHub geladen. Für ein neues Programm öffnest du den Download selbst und entscheidest, wann du aktualisierst. **Hilfe → Nach Updates suchen** und **Hilfe → Rezeptdatenbank aktualisieren** funktionieren auch bei deaktivierter Automatik.
+
+Bei der installierten Ausgabe liegen die persönlichen Daten unter **%LOCALAPPDATA%\SpaceGame-Rezeptbuch**. Sie bleiben bei der Deinstallation erhalten.
+
+## Feedback
+
+Über **Hilfe** kannst du einen Fehler melden oder eine Verbesserung vorschlagen. GitHub benötigt dafür ein Konto. Die Meldungen sind öffentlich. Entferne persönliche Daten vor dem Hochladen.
